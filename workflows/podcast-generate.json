@@ -1,0 +1,192 @@
+[
+  {
+    "id": "GZtlhtEdSwEjxYut",
+    "name": "Podcast",
+    "description": null,
+    "active": true,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "podcast-generate",
+          "responseMode": "responseNode",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.2,
+        "position": [
+          0,
+          0
+        ],
+        "id": "474547c1-d526-4550-828e-6cf878daf4a8",
+        "name": "Webhook",
+        "webhookId": "4efe2211-2e14-4e67-baef-2f1f7d7f8729"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "http://172.17.0.1:8001/generate",
+          "sendBody": true,
+          "contentType": "multipart-form-data",
+          "bodyParameters": {
+            "parameters": [
+              {
+                "parameterType": "formBinaryData",
+                "name": "file",
+                "inputDataFieldName": "={{ $binary?.file ? 'file' : (Object.keys($binary || {})[0] || 'file') }}"
+              },
+              {
+                "name": "user_prompt",
+                "value": "={{ $json.body?.user_prompt ?? 'Explain this document in simple English.' }}"
+              },
+              {
+                "name": "duration",
+                "value": "={{ $json.body?.duration ?? 1 }}"
+              }
+            ]
+          },
+          "options": {
+            "response": {
+              "response": {
+                "fullResponse": true,
+                "neverError": true,
+                "responseFormat": "json"
+              }
+            },
+            "timeout": 900000
+          }
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          224,
+          0
+        ],
+        "id": "e8c15982-95a0-4ecf-a261-a5617851dbc9",
+        "name": "HTTP Request",
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "70a7d4fa-168a-42c4-a19d-11c769b965b2",
+                "leftValue": "={{ $json.body?.status || 'FAILED' }}",
+                "rightValue": "COMPLETED",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          448,
+          0
+        ],
+        "id": "0f8c10da-1643-483a-9ed4-6ff1b8c1167e",
+        "name": "If"
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ $json.body }}",
+          "options": {
+            "responseCode": 200
+          }
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.5,
+        "position": [
+          672,
+          -96
+        ],
+        "id": "ad454fd9-7cc1-4e25-ad3d-5e833e4d87dc",
+        "name": "Respond to Webhook"
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ $json.body || { status: 'FAILED', message: typeof $json.error === 'string' ? $json.error : ($json.error?.message || 'Podcast generation failed') } }}",
+          "options": {
+            "responseCode": "={{ $json.statusCode || ((typeof $json.error === 'string' ? $json.error : ($json.error?.message || '')).includes('binary') ? 422 : 500) }}"
+          }
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.5,
+        "position": [
+          672,
+          96
+        ],
+        "id": "fd3f9e6f-a0b5-4b70-b040-0579d66d390d",
+        "name": "Respond to Webhook1"
+      }
+    ],
+    "connections": {
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "HTTP Request",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "HTTP Request": {
+        "main": [
+          [
+            {
+              "node": "If",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "If": {
+        "main": [
+          [
+            {
+              "node": "Respond to Webhook",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Respond to Webhook1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate"
+    },
+    "staticData": null,
+    "meta": null,
+    "pinData": {},
+    "versionMetadata": {
+      "name": "PodcastCraft AI v1.3",
+      "description": "Fixed webhook binary field mapping, multipart form-data defaults, and error response handling."
+    }
+  }
+]

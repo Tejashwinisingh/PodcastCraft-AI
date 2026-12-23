@@ -1,0 +1,10 @@
+Artificial intelligence enables computers to perform tasks
+that normally require human intelligence.
+
+Machine learning is a branch of artificial intelligence
+that learns patterns from data.
+
+Deep learning uses neural networks with multiple layers.
+
+Artificial intelligence is used in healthcare, education,
+transportation, automation and software development.

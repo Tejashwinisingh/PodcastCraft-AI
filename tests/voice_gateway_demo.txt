@@ -1,0 +1,17 @@
+Python is a high-level, interpreted programming language.
+It is widely used for web development, automation,
+data analysis, machine learning and artificial intelligence.
+
+Python supports object-oriented programming.
+A class is a blueprint for creating objects.
+An object is an instance of a class.
+
+Encapsulation combines data and methods inside a class.
+Inheritance allows a class to reuse properties and methods
+from another class. Polymorphism allows different objects
+to respond to the same method in different ways.
+Abstraction hides unnecessary implementation details
+and exposes essential functionality.
+
+Python provides lists, tuples, dictionaries and sets
+for storing and organizing data.

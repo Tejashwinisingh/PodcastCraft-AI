@@ -1,0 +1,31 @@
+Artificial Intelligence Fundamentals
+
+Artificial intelligence, also called AI, enables computers
+to perform tasks that normally require human intelligence.
+These tasks include recognizing patterns, understanding
+language, solving problems and making decisions.
+
+Machine learning is a branch of artificial intelligence.
+It allows computer systems to learn patterns from data
+and improve their performance through experience.
+Instead of explicitly programming every decision,
+developers can train machine learning models using data.
+
+Deep learning is a branch of machine learning.
+It uses artificial neural networks with multiple layers
+to learn complex patterns from data.
+
+Natural language processing helps computers understand
+and generate human language. It is used in translation,
+virtual assistants and text analysis.
+
+Artificial intelligence has applications in healthcare,
+education, transportation, banking and software development.
+
+AI also has limitations. Its predictions depend on the
+quality of its training data. Biased training data can
+produce biased results. Human oversight is important
+when artificial intelligence systems make significant decisions.
+
+Artificial intelligence should be developed responsibly
+with attention to accuracy, privacy, security and fairness.

@@ -1,0 +1,52 @@
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Python
+.venv*/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# Runtime data
+data/
+logs/
+outputs/
+uploads/
+backups/
+*.db
+*.sqlite
+*.sqlite3
+
+# AI models
+models/
+repositories/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.gguf
+
+# Media and archives
+*.mp4
+*.wav
+*.mp3
+*.webm
+*.zip
+*.tar.gz
+
+# Temporary files
+*.bak
+.DS_Store
