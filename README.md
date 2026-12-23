@@ -81,3 +81,4 @@ The live audio and renderer tests create files under `outputs/`. Tests named `*_
 - The n8n management API requires a configured API key. The webhook is a separate POST route and must be reachable from n8n at the backend URL above.
 - The current validation session could not exercise a full browser-to-backend submission because backend, Ollama, and n8n were not reachable here. Check the existing local services before a live demo.
 - English is the only supported generation language. Rendering styles and animation quality depend on the bundled assets and available hardware.
+# PodcastCraft-AI
